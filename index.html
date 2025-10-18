@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manual Técnico - E-Commerce PQEK</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Encabezado -->
+  <header class="bg-dark text-white text-center py-5 shadow">
+    <h1 class="fw-bold">Manual Técnico del E-Commerce PQEK</h1>
+    <p class="lead">Documentación técnica y arquitectura del sistema</p>
+  </header>
+
+  <!-- Navegación -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-secondary sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="#">PQEK</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#prerrequisitos">Prerrequisitos</a></li>
+          <li class="nav-item"><a class="nav-link" href="#frameworks">Frameworks y Estándares</a></li>
+          <li class="nav-item"><a class="nav-link" href="#casos">Casos de Uso</a></li>
+          <li class="nav-item"><a class="nav-link" href="#modeloER">Modelo ER</a></li>
+          <li class="nav-item"><a class="nav-link" href="#diccionario">Diccionario de Datos</a></li>
+          <li class="nav-item"><a class="nav-link" href="#scripts">Scripts</a></li>
+          <li class="nav-item"><a class="nav-link" href="#componentes">Componentes</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Sección 1 -->
+  <section id="prerrequisitos" class="container my-5">
+    <h2 class="text-primary">Prerrequisitos de Instalación</h2>
+    <p>Para ejecutar correctamente el sistema E-Commerce PQEK se requiere el siguiente entorno de desarrollo:</p>
+    <ul>
+      <li>Java JDK 17 o superior.</li>
+      <li>Node.js v18+ y npm.</li>
+      <li>MySQL Server 8.0 o superior.</li>
+      <li>Spring Boot 3.0 y Maven.</li>
+      <li>Visual Studio Code / IntelliJ IDEA / MySQL Workbench.</li>
+      <li>Navegador actualizado (Chrome, Firefox, Edge).</li>
+    </ul>
+  </section>
+
+  <!-- Sección 2 -->
+  <section id="frameworks" class="container my-5">
+    <h2 class="text-primary">Frameworks y Estándares Utilizados</h2>
+    <p>El sistema PQEK se desarrolló bajo una arquitectura de capas utilizando las siguientes tecnologías:</p>
+    <div class="row">
+      <div class="col-md-6">
+        <h5>Frontend:</h5>
+        <ul>
+          <li><strong>React.js</strong>: interfaz dinámica basada en componentes.</li>
+          <li><strong>Bootstrap 5</strong>: diseño responsivo y estandarizado.</li>
+        </ul>
+      </div>
+      <div class="col-md-6">
+        <h5>Backend:</h5>
+        <ul>
+          <li><strong>Spring Boot (Java)</strong>: framework para la lógica de negocio y conexión a BD.</li>
+          <li><strong>MySQL</strong>: base de datos relacional.</li>
+        </ul>
+      </div>
+    </div>
+    <p><strong>Estándares aplicados:</strong> ISO/IEC 12207, ISO/IEC 14724, y convenciones de codificación Java y React.</p>
+  </section>
+
+  <!-- Sección 3 -->
+  <section id="casos" class="container my-5">
+    <h2 class="text-primary">Diagrama de Casos de Uso</h2>
+    <p>El siguiente diagrama muestra los principales actores y funcionalidades del sistema:</p>
+    <img src="/imagenes/diagrama caso de uso.png" alt="Diagrama de casos de uso" class="img-fluid rounded shadow">
+    <ul>
+      <li><strong>Administrador:</strong> gestiona productos y usuarios.</li>
+      <li><strong>Cliente:</strong> se registra, inicia sesión y realiza compras.</li>
+      <li><strong>Sistema:</strong> valida autenticaciones y gestiona pedidos.</li>
+    </ul>
+  </section>
+
+  <!-- Sección 4 -->
+  <section id="modeloER" class="container my-5">
+    <h2 class="text-primary">Modelo Entidad-Relación</h2>
+    <p>Representa las relaciones principales entre las entidades del sistema PQEK.</p>
+    <img src="/imagenes/MER.png" alt="Modelo entidad-relación" class="img-fluid rounded shadow">
+    <p>Entidades principales: <strong>Usuario</strong>, <strong>Producto</strong>, <strong>Pedido</strong>, <strong>DetallePedido</strong>.</p>
+  </section>
+
+  <!-- Sección 5 -->
+  <section id="diccionario" class="container my-5">
+    <h2 class="text-primary">Diccionario de Datos</h2>
+    <table class="table table-bordered table-striped">
+      <thead class="table-dark">
+        <tr>
+          <th>Entidad</th>
+          <th>Atributo</th>
+          <th>Tipo de Dato</th>
+          <th>Descripción</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Usuario</td><td>id_usuario</td><td>INT</td><td>Identificador único del usuario</td></tr>
+        <tr><td>Usuario</td><td>correo</td><td>VARCHAR(100)</td><td>Correo electrónico de acceso</td></tr>
+        <tr><td>Producto</td><td>id_producto</td><td>INT</td><td>Identificador del producto</td></tr>
+        <tr><td>Producto</td><td>precio</td><td>DECIMAL(10,2)</td><td>Precio unitario</td></tr>
+        <tr><td>Pedido</td><td>fecha</td><td>DATE</td><td>Fecha del pedido</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Sección 6 -->
+  <section id="scripts" class="container my-5">
+    <h2 class="text-primary">Scripts de Instalación</h2>
+    <p>Ejecutar el siguiente script SQL para crear la base de datos y tablas iniciales:</p>
+<pre><code>CREATE DATABASE pqek;
+USE pqek;
+
+CREATE TABLE usuario (
+  id_usuario INT AUTO_INCREMENT PRIMARY KEY,
+  nombre VARCHAR(100),
+  correo VARCHAR(100),
+  clave VARCHAR(100)
+);
+
+CREATE TABLE producto (
+  id_producto INT AUTO_INCREMENT PRIMARY KEY,
+  nombre VARCHAR(100),
+  precio DECIMAL(10,2),
+  stock INT
+);
+</code></pre>
+  </section>
+
+  <!-- Sección 7 -->
+  <section id="componentes" class="container my-5 mb-5">
+    <h2 class="text-primary">Diagrama de Componentes</h2>
+    <p>El sistema se organiza en tres capas principales:</p>
+    <img src="/imagenes/diagrama de componentes.png" alt="Diagrama de componentes" class="img-fluid rounded shadow mb-3">
+    <ul>
+      <li><strong>Capa de Presentación (React/Bootstrap):</strong> interacción del usuario.</li>
+      <li><strong>Capa de Negocio (Spring Boot):</strong> controladores, servicios y lógica.</li>
+      <li><strong>Capa de Datos (MySQL):</strong> persistencia y consultas SQL.</li>
+    </ul>
+  </section>
+
+  <footer class="bg-dark text-white text-center py-3">
+    <small>© 2025 E-Commerce PQEK | Manual Técnico</small>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
